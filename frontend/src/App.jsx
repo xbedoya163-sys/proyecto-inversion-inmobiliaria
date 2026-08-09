@@ -93,11 +93,15 @@ function App() {
     };
 
     try {
-      const response = await fetch("http://localhost:5000/api/prospectos", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(datosParaEnviar),
-      });
+      // URL apuntando a la API alojada en Render
+      const response = await fetch(
+        "https://proyecto-inversion-inmobiliaria.onrender.com/api/prospectos",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(datosParaEnviar),
+        },
+      );
 
       if (response.ok) {
         setMensajeEstado(
@@ -276,7 +280,7 @@ function App() {
                     fontWeight: "bold",
                   }}
                 >
-                  🔍 Ver detalles $\rightarrow$
+                  🔍 Ver detalles →
                 </span>
               </div>
             </div>
@@ -678,7 +682,7 @@ function App() {
         </div>
       )}
 
-      {/* BOTÓN FLOTANTE DIRECTO A WHATSAPP (SIN CHATBOX) */}
+      {/* BOTÓN FLOTANTE DIRECTO A WHATSAPP */}
       <button
         onClick={() => abrirWhatsAppDirecto()}
         style={{
